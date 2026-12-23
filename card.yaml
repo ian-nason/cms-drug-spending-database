@@ -1,0 +1,66 @@
+repo: Nason/cms-drug-spending-database
+file: cms-drug-spending.duckdb
+pretty_name: CMS Drug Spending Dashboards - Medicare Part B, Medicare Part D & Medicaid (2020-2024)
+license: other
+license_name: us-government-works
+license_link: https://www.usa.gov/government-works
+tags: [cms, medicare, medicaid, part-b, part-d, drug-spending, pharmaceutical, hcpcs, prescription, healthcare, public-data, duckdb]
+size_category: n<1K
+alias: db
+intro: |
+  The three public CMS drug-spending dashboard files, current official
+  editions (each carries per-year columns for 2020-2024), each an
+  exact-copy table:
+
+  * `part_b` - **Medicare Part B Spending by Drug**: one row per HCPCS
+    billing code (provider-administered drugs). Spending, dosage units,
+    claims, beneficiaries, average spending per dosage unit / claim /
+    beneficiary, outlier flag per year; plus the dashboard's own ASP price
+    and change/CAGR metrics.
+  * `part_d` - **Medicare Part D Spending by Drug**: one row per brand x
+    generic x manufacturer ('Overall' rows are per-drug roll-ups). Gross
+    covered drug costs - **NOT net of rebates or DIR**.
+  * `medicaid` - **Medicaid Spending by Drug**: one row per brand x generic
+    x manufacturer ('Overall' rows included). Amounts reimbursed - **NOT
+    net of Medicaid Drug Rebate Program rebates**; CMS publishes no
+    Medicaid beneficiary counts.
+
+  [Official source](https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-spending-by-drug)
+  (one dictionary per program is pinned in the `sources` table).
+
+  **The three programs have different universes and denominators - never
+  sum or compare dollar totals across the three tables.** Brand, generic
+  and manufacturer names are retained exactly as CMS publishes them in
+  these files ('*' = multiple names for the code, '**' = name unavailable;
+  nothing external is mapped in). Every source column is an exact VARCHAR
+  copy under its source name (blanks '' preserved; nothing cast, rounded
+  or rescaled), plus row provenance `source_edition`/`source_dataset_id`.
+  Three views (`part_b_annual`, `part_d_annual`, `medicaid_annual`)
+  unpivot the year columns into one row per drug per year - column names
+  mapped, values untouched; the dashboards' own cross-year change metrics
+  stay in the wide base tables.
+quick_start_sql: |
+  -- A drug's Part B spending trajectory (values verbatim; CAST on use)
+  SELECT year, CAST(tot_spndng AS DOUBLE) AS total_spending,
+         CAST(tot_benes AS BIGINT) AS beneficiaries,
+         CAST(avg_spndng_per_dsg_unt AS DOUBLE) AS avg_per_dosage_unit
+  FROM db.part_b_annual
+  WHERE hcpcs_cd = 'J9271'   -- pembrolizumab (Keytruda)
+  ORDER BY year;
+footer: |
+  ## Coverage and joins
+
+  Coverage is the current edition of each dashboard in the official
+  data.cms.gov catalog at the 2026-12-23 retrieval (data years 2020-2024;
+  CMS publishes only the latest edition of each dashboard in the catalog,
+  and each edition restates the full five-year window). `part_b` keys on
+  `HCPCS_Cd`; `part_d` and `medicaid` key on brand x generic x
+  manufacturer, where `Mftr_Name = 'Overall'` rows are per-drug roll-ups -
+  never sum 'Overall' rows together with per-manufacturer rows. Part D and
+  Medicaid rows for the same drug name are different programs with
+  different price bases (gross covered costs vs amounts reimbursed, both
+  pre-rebate) - comparing them does NOT measure price differences after
+  rebates, which are confidential.
+
+  Reproducible build, pinned sources and receipts:
+  https://github.com/ian-nason/cms-drug-spending-database

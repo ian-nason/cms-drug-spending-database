@@ -1,0 +1,72 @@
+{
+ "plan_frozen_utc": "2026-12-23T03:01:37Z",
+ "db": "cms-drug-spending.duckdb",
+ "db_bytes": 8400896,
+ "db_sha256": "2f385d4f459d7b2e48c51145392819a2c2f470ce7b69b82a93324a3a8a0ce8e1",
+ "tables": [
+  {
+   "table": "part_b",
+   "rows": 799,
+   "sha256": "986deefa094dca8f4e50abde43263910eeb667de305366f397f7af04d8a8734e",
+   "bytes": 319191,
+   "grain": [
+    "HCPCS_Cd"
+   ],
+   "checked_utc": "2026-12-23T03:24:17Z"
+  },
+  {
+   "table": "part_d",
+   "rows": 14536,
+   "sha256": "5dcc9d7bd7d7f88d9f6b24485c06d961ed6d70f9aa6deffa50dd47a6854c2a55",
+   "bytes": 5326806,
+   "grain": [
+    "Brnd_Name",
+    "Gnrc_Name",
+    "Mftr_Name"
+   ],
+   "checked_utc": "2026-12-23T03:24:17Z"
+  },
+  {
+   "table": "medicaid",
+   "rows": 18511,
+   "sha256": "29294c174ee7ad6cbe97008b85af3f2887ff2600e6bb95503064fd5f27ae6624",
+   "bytes": 5377188,
+   "grain": [
+    "Brnd_Name",
+    "Gnrc_Name",
+    "Mftr_Name"
+   ],
+   "checked_utc": "2026-12-23T03:24:18Z"
+  }
+ ],
+ "gzip_sources": [
+  {
+   "member": "DSD_PTB_RY26_P06_V10_DYT24_HCPCS- 260602.csv",
+   "gz": "part_b.csv.gz",
+   "gz_bytes": 148879,
+   "gz_sha256": "45ee1334e0b54768cffaa391f2e0878411b8214b87c36b127901249f589e254a",
+   "member_sha256": "986deefa094dca8f4e50abde43263910eeb667de305366f397f7af04d8a8734e"
+  },
+  {
+   "member": "DSD_PTD_RY26_P04_V10_DY24_BGM.csv",
+   "gz": "part_d.csv.gz",
+   "gz_bytes": 2106304,
+   "gz_sha256": "6f0d75d58d08aec0d7b8f3056039bcc3b91627aebd5e5d536cb8589c1f225106",
+   "member_sha256": "5dcc9d7bd7d7f88d9f6b24485c06d961ed6d70f9aa6deffa50dd47a6854c2a55"
+  },
+  {
+   "member": "DSD_MCD_RY26_P06_V20_D24_BGM.csv",
+   "gz": "medicaid.csv.gz",
+   "gz_bytes": 2091246,
+   "gz_sha256": "444abf1e58230357d31b08e4fb8666d350ff7c2e77e7aac2cc34b1deb5b1cbed",
+   "member_sha256": "29294c174ee7ad6cbe97008b85af3f2887ff2600e6bb95503064fd5f27ae6624"
+  }
+ ],
+ "build": {
+  "git_commit": null,
+  "command": "python build_database.py",
+  "environment": "python 3.12.3, duckdb 1.5.6, Linux x86_64",
+  "built_at": "2026-12-23T03:24:19Z"
+ },
+ "duckdb": "1.5.6"
+}

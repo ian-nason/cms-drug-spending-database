@@ -1,0 +1,7 @@
+__pycache__/
+*.duckdb
+*.duckdb.wal
+.venv/
+uv.lock
+sources/*.csv.gz
+.pytest_cache/
