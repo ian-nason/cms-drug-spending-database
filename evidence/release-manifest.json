@@ -1,0 +1,133 @@
+{
+  "attach_file": "cms-drug-spending.duckdb",
+  "build": {
+    "built_at": "2026-12-23T04:25:18Z",
+    "command": "python build_database.py",
+    "environment": "python 3.12.3, duckdb 1.5.6, Linux x86_64",
+    "git_commit": "7fda01346306b8042941349c0b4e36a74541a3de"
+  },
+  "coverage": {
+    "data_date_range": "2020-01-01..2024-12-31"
+  },
+  "dataset_id": "cms-drug-spending",
+  "dictionary_file": "DICTIONARY.md",
+  "files": [
+    {
+      "bytes": 8925184,
+      "name": "cms-drug-spending.duckdb",
+      "role": "database",
+      "sha256": "996d20ac8db60ec1b7c02e4affff2aa405d573c3482f5c0f451df1ae06cd7dec"
+    },
+    {
+      "bytes": 12411,
+      "name": "DICTIONARY.md",
+      "role": "dictionary",
+      "sha256": "2fa8230fa4c46ac45824d4ed0cf024e13b710758ab3270baef2266408ef56b09"
+    }
+  ],
+  "hf_repo": "Nason/cms-drug-spending-database",
+  "manifest_version": 2,
+  "publication": {
+    "command": "/home/inason/datapond-maintenance/cms-drug-spending/.venv/lib/python3.12/site-packages/datapond_build/publish.py --db /home/inason/datapond-scratch/run-20261222-fable/cms-puf/build-drug/cms-drug-spending.duckdb --card card.yaml --changelog CHANGELOG.md --dictionary DICTIONARY.md --source-manifest evidence/sources-manifest.json --build-receipt evidence/construction-receipt.json --data-date-range 2020-01-01..2024-12-31 --manifest-out evidence/release-manifest.json --rscript /home/inason/miniconda3/envs/datapond-r/bin/Rscript",
+    "environment": "python 3.12.3, duckdb 1.5.6, Linux x86_64",
+    "git_commit": "7fda01346306b8042941349c0b4e36a74541a3de",
+    "published_at": "2026-12-23T05:10:07Z"
+  },
+  "reader_checks": {
+    "python": {
+      "base_tables": 4,
+      "duckdb": "1.5.6",
+      "first_table": "medicaid",
+      "first_table_rows": 18511
+    },
+    "r": {
+      "base_tables": 4,
+      "duckdb": "1.5.5",
+      "first_table": "medicaid",
+      "first_table_rows": 18511,
+      "rscript": "/home/inason/miniconda3/envs/datapond-r/bin/Rscript"
+    }
+  },
+  "rights": {
+    "license": "other",
+    "license_link": "https://www.usa.gov/government-works",
+    "license_name": "us-government-works"
+  },
+  "schema": {
+    "table_rows": {
+      "medicaid": 18511,
+      "part_b": 799,
+      "part_d": 14536,
+      "sources": 3
+    },
+    "tables": 4,
+    "technical_tables_excluded": [
+      "_columns",
+      "_metadata"
+    ],
+    "total_rows": 33849,
+    "views": [
+      "medicaid_annual",
+      "part_b_annual",
+      "part_d_annual"
+    ]
+  },
+  "sources": {
+    "catalog": "https://data.cms.gov/data.json (run-20261222-fable CMS coverage ledger)",
+    "files": {
+      "medicaid": {
+        "bytes": 5377188,
+        "dataset_uuid": "be64fce3-e835-4589-b46b-024198e524a6",
+        "dictionary": "https://data.cms.gov/sites/default/files/2026-06/Medicaid%20Spending%20by%20Drug%20Data%20Dictionary%20508.pdf",
+        "last_modified": "Tue, 09 Jun 2026 11:36:23 GMT",
+        "retrieved_utc": "2026-12-23T03:01:36Z",
+        "rows": 18511,
+        "sha256": "29294c174ee7ad6cbe97008b85af3f2887ff2600e6bb95503064fd5f27ae6624",
+        "title": "Medicaid Spending by Drug : 2024-01-01",
+        "url": "https://data.cms.gov/sites/default/files/2026-06/ae1c5e06-957d-42dd-b783-e7fe598c01c9/DSD_MCD_RY26_P06_V20_D24_BGM.csv"
+      },
+      "part_b": {
+        "bytes": 319191,
+        "dataset_uuid": "76a714ad-3a2c-43ac-b76d-9dadf8f7d890",
+        "dictionary": "https://data.cms.gov/sites/default/files/2026-06/bde3f657-5541-40bd-bbe5-18e6082ac3aa/Medicare%20Part%20B%20Spending%20by%20Drug%20Data%20Dictionary_20260625_508.pdf",
+        "last_modified": "Tue, 09 Jun 2026 15:57:58 GMT",
+        "retrieved_utc": "2026-12-23T03:01:36Z",
+        "rows": 799,
+        "sha256": "986deefa094dca8f4e50abde43263910eeb667de305366f397f7af04d8a8734e",
+        "title": "Medicare Part B Spending by Drug : 2024-01-01",
+        "url": "https://data.cms.gov/sites/default/files/2026-06/6616fc91-eb70-404c-9f27-1448e47a3a73/DSD_PTB_RY26_P06_V10_DYT24_HCPCS-%20260602.csv"
+      },
+      "part_d": {
+        "bytes": 5326806,
+        "dataset_uuid": "7e0b4365-fd63-4a29-8f5e-e0ac9f66a81b",
+        "dictionary": "https://data.cms.gov/sites/default/files/2026-06/Medicare%20Part%20D%20Spending%20by%20Drug%20Data%20Dictionary%2020260603_508.pdf",
+        "last_modified": "Tue, 09 Jun 2026 15:14:23 GMT",
+        "retrieved_utc": "2026-12-23T03:01:37Z",
+        "rows": 14536,
+        "sha256": "5dcc9d7bd7d7f88d9f6b24485c06d961ed6d70f9aa6deffa50dd47a6854c2a55",
+        "title": "Medicare Part D Spending by Drug : 2024-01-01",
+        "url": "https://data.cms.gov/sites/default/files/2026-06/98218f98-166c-4723-8438-c344a4ef96a6/DSD_PTD_RY26_P04_V10_DY24_BGM.csv"
+      }
+    },
+    "frozen_utc": "2026-12-23T03:01:37Z",
+    "landing": "https://data.cms.gov/summary-statistics-on-use-and-payments/medicare-medicaid-spending-by-drug",
+    "raw_retained": "gzipped under sources/ in this repo (deterministic gzip, roundtrip-verified to the pinned sha256)"
+  },
+  "verified": {
+    "data_revision": "78c10bd13aa0dfb1405eef30e4334fa5daa9f3e5",
+    "methods": {
+      "DICTIONARY.md": "git-blob-sha1",
+      "README.md": "git-blob-sha1",
+      "cms-drug-spending.duckdb": "lfs-sha256",
+      "release-manifest.json": "git-blob-sha1"
+    },
+    "revision": "b194274c409582646b7e4229279455f5a743972c",
+    "urls": {
+      "DICTIONARY.md": "https://huggingface.co/datasets/Nason/cms-drug-spending-database/resolve/b194274c409582646b7e4229279455f5a743972c/DICTIONARY.md",
+      "README.md": "https://huggingface.co/datasets/Nason/cms-drug-spending-database/resolve/b194274c409582646b7e4229279455f5a743972c/README.md",
+      "cms-drug-spending.duckdb": "https://huggingface.co/datasets/Nason/cms-drug-spending-database/resolve/b194274c409582646b7e4229279455f5a743972c/cms-drug-spending.duckdb",
+      "release-manifest.json": "https://huggingface.co/datasets/Nason/cms-drug-spending-database/resolve/b194274c409582646b7e4229279455f5a743972c/release-manifest.json"
+    },
+    "verified_at": "2026-12-23T05:10:24Z"
+  }
+}

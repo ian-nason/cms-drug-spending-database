@@ -1,0 +1,25 @@
+Client checks on the PUBLISHED bytes (2026-12-23 UTC)
+Release revision (card commit): b194274c409582646b7e4229279455f5a743972c
+Data commit: 78c10bd13aa0dfb1405eef30e4334fa5daa9f3e5
+Sources commit: 215b64b4ef3ddae8a68c9ba2f1ac30644d0778e0 (4 objects, exact identity verified)
+
+1) Anonymous (tokenless) curl download at the pinned release revision:
+   cms-drug-spending.duckdb -> 8,925,184 bytes,
+   sha256 996d20ac8db60ec1b7c02e4affff2aa405d573c3482f5c0f451df1ae06cd7dec
+   == build receipt exactly.
+
+2) Python released stack (uv run --with datapond==0.1.8 --with "duckdb<2.1";
+   resolved duckdb 2.0.1), read_only open of the downloaded file:
+   - 4 base tables (part_b, part_d, medicaid, sources)
+   - views: medicaid_annual, part_b_annual, part_d_annual
+   - semantic trap: part_b HCPCS J9271 (Keytruda)
+     -> Tot_Spndng_2020 '3501098225', Tot_Spndng_2024 '5988521233'  PASS
+   - part_d_annual rows = 14,536 x 5 = 72,680  PASS
+
+3) R released stack (/home/inason/miniconda3/envs/datapond-r/bin/Rscript,
+   duckdb 1.5.5):
+   - 4 base tables, 3 views; same Keytruda trap PASS; sources = 3 rows  PASS
+
+Pre-promotion reader checks recorded in release-manifest.json:
+python duckdb 1.5.6 and R duckdb 1.5.5 both opened the actual file (4 base tables).
+Live card at the release revision: viewer: false (verified on raw README line 24).
